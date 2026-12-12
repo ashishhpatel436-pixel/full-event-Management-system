@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSphere — 6-Slide Hackathon Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #FF5722;
+      --primary-dark: #E64A19;
+      --gradient: linear-gradient(135deg, #FF5722, #FF9800);
+      --glow: rgba(255, 87, 34, 0.35);
+
+      --bg: #0F0A08;
+      --surface: #1A120E;
+      --surface-glass: rgba(26, 18, 14, 0.85);
+      --border: rgba(255, 244, 238, 0.12);
+      --text: #FFF4EE;
+      --muted: #B8A89F;
+    }
+
+    [data-theme="light"] {
+      --bg: #FFF8F4;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --border: rgba(31, 20, 16, 0.1);
+      --text: #1F1410;
+      --muted: #6E5B53;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 87, 34, 0.14), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(255, 152, 0, 0.1), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Poppins', sans-serif;
+      margin: 0 0 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .deck-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--gradient);
+      box-shadow: 0 0 12px var(--glow);
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px var(--glow);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: var(--border);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient);
+      transition: width 0.28s ease;
+    }
+
+    .stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1060px;
+      min-height: 540px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.6rem 3rem;
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.45);
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 87, 34, 0.16);
+      color: #FF8A65;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    [data-theme="light"] .pill {
+      color: #E64A19;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .slide-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 66ch;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gradient);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 6px 16px var(--glow);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    ul.clean li {
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-box {
+      border-left: 4px solid var(--primary);
+      background: rgba(255, 87, 34, 0.08);
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      margin-top: 1.2rem;
+      font-size: 0.94rem;
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-glass);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--gradient);
+    }
+
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .slide { padding: 1.75rem; min-height: auto; }
+    }
+
+    @media print {
+      body { overflow: visible; background: #fff; color: #111; }
+      .deck-bar, .deck-footer, .progress-bar { display: none; }
+      .stage { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        box-shadow: none;
+        border: 1px solid #ddd;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-bar">
+    <div class="deck-brand">
+      <span class="brand-dot"></span>
+      <span>EventSphere Pitch Deck (6 Slides)</span>
+    </div>
+    <div class="deck-controls">
+      <a href="index.html" class="btn" style="text-decoration:none;">Open Live App ↗</a>
+      <button type="button" class="btn" id="btn-theme">☀ Theme</button>
+      <button type="button" class="btn" id="btn-print">Print / PDF</button>
+      <button type="button" class="btn btn-primary" id="btn-fullscreen">Fullscreen</button>
+    </div>
+  </header>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <main class="stage">
+    <!-- SLIDE 1: TITLE & VISION -->
+    <section class="slide active">
+      <span class="pill">01 • Hackathon Build Sprint — Full Event Management System</span>
+      <h1 class="hero-title">EventSphere</h1>
+      <p class="lead">
+        A unified Event OS that brings <strong>Event Discovery</strong>, <strong>Instant QR Passes</strong>, <strong>Smart Waitlists</strong>, and <strong>Organiser Analytics</strong> into one fast web app.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">P</div>
+          <h3>Participant Portal</h3>
+          <p>Explore events, view schedules, register in seconds &amp; get QR passes.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">O</div>
+          <h3>Organiser Portal</h3>
+          <p>Create events, track live capacity, verify QR tickets &amp; export CSVs.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Real-Time Sync</h3>
+          <p>Live announcements, auto-promoted waitlists &amp; instant check-in stats.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM & SOLUTION -->
+    <section class="slide">
+      <span class="pill">02 • Problem &amp; Our Solution</span>
+      <h2 class="slide-title">Replacing Scattered Tools with One Unified System</h2>
+      <p class="lead">
+        Managing college &amp; community events usually breaks across Google Forms, Excel sheets, and WhatsApp groups.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>The Problem Today</h3>
+          <ul class="clean">
+            <li><strong>Unclear Communication:</strong> Schedule &amp; venue updates get buried in chats.</li>
+            <li><strong>Manual Effort:</strong> Organisers juggle spreadsheets &amp; slow gate check-ins.</li>
+            <li><strong>No Seat Transparency:</strong> Participants don't know capacity or waitlist status.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How EventSphere Solves It</h3>
+          <ul class="clean">
+            <li><strong>Single Source of Truth:</strong> Central hub for agendas, venues &amp; live updates.</li>
+            <li><strong>Instant QR Check-In:</strong> 1-click ticket verification &amp; live attendance rate.</li>
+            <li><strong>Dual-Role Switcher:</strong> Switch seamlessly between Participant &amp; Organiser views.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PARTICIPANT SIDE -->
+    <section class="slide">
+      <span class="pill">03 • Participant Experience</span>
+      <h2 class="slide-title">Everything a Participant Needs in 3 Clicks</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Explore &amp; Filter</h3>
+          <p>Search by title, venue, or tags. Filter by category (Tech, Workshop, Cultural, Seminar, Sports) &amp; mode (In-Person / Hybrid).</p>
+        </div>
+        <div class="card">
+          <h3>2. Details &amp; Agenda</h3>
+          <p>View full descriptions, speaker timelines, venue info, live seat availability bars, and organiser announcements.</p>
+        </div>
+        <div class="card">
+          <h3>3. QR Passes &amp; Updates</h3>
+          <p>Every registration generates a unique Ticket Code &amp; SVG QR Pass, plus a live feed of updates from organisers.</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>Smart Validation:</strong> Prevents duplicate registrations per event and lets users cancel passes anytime.
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ORGANISER / ADMIN SIDE -->
+    <section class="slide">
+      <span class="pill">04 • Organiser / Admin Command Center</span>
+      <h2 class="slide-title">Complete Event &amp; Attendee Control</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Event Studio &amp; Analytics</h3>
+          <ul class="clean">
+            <li>Create, edit, publish/unpublish, or delete events</li>
+            <li>Dynamic <strong>Agenda Builder</strong> (add/remove time slots &amp; speakers)</li>
+            <li>Live KPI cards &amp; per-event capacity fill-rate bars</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Registrations &amp; Venue Gate</h3>
+          <ul class="clean">
+            <li>Filter attendees by event, status, or search by name/ticket</li>
+            <li><strong>QR Ticket Verifier</strong> modal for fast gate check-in</li>
+            <li><strong>Broadcast Announcements</strong> &amp; 1-click <strong>Export CSV</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: USPs & TECH STACK -->
+    <section class="slide">
+      <span class="pill">05 • Standout USPs &amp; Tech Stack</span>
+      <h2 class="slide-title">Built for Practicality, Speed &amp; Visual Polish</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Key USPs</h3>
+          <ul class="clean">
+            <li><strong>Waitlist Auto-Promotion:</strong> When a confirmed user cancels, the first waitlisted user is automatically promoted.</li>
+            <li><strong>Offline-Safe SVG QR:</strong> Deterministic QR badges render without internet.</li>
+            <li><strong>Deep Orange Light/Dark UI:</strong> Glassmorphism cards &amp; persistent theme toggle.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Architecture &amp; Stack</h3>
+          <ul class="clean">
+            <li><strong>Frontend:</strong> Semantic HTML5, CSS Variables, Modular ES6 (<code>store.js</code>, <code>ui.js</code>, <code>app.js</code>).</li>
+            <li><strong>Storage:</strong> <code>localStorage</code> persistence with pre-seeded demo data &amp; Reset Demo.</li>
+            <li><strong>Deployment:</strong> Zero-build static app on <strong>GitHub + Vercel</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: LIVE DEMO & THANK YOU -->
+    <section class="slide">
+      <span class="pill">06 • Live Demo &amp; Q&amp;A</span>
+      <h1 class="hero-title" style="font-size: clamp(2rem, 3.8vw, 2.9rem);">Let’s See EventSphere Live!</h1>
+      <p class="lead">
+        Quick 2-minute walkthrough of our working application:
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <h3>Participant Flow</h3>
+          <p>Filter events, inspect agenda, register &amp; view QR Digital Pass.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <h3>Organiser Flow</h3>
+          <p>Create/edit event, broadcast live update &amp; export attendee CSV.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <h3>Gate Check-In</h3>
+          <p>Verify ticket <code>EVT-101-3910</code> &amp; see live check-in analytics update.</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <strong>Thank You!</strong> Ready for questions from the jury.
+      </div>
+    </section>
+  </main>
+
+  <footer class="deck-footer">
+    <span>Use <strong>←</strong> / <strong>→</strong> arrow keys or buttons to navigate</span>
+    <div class="dots" id="dots"></div>
+    <div>
+      <button type="button" class="btn" id="btn-prev">← Prev</button>
+      <span id="slide-counter" style="margin: 0 0.6rem; font-weight: 600;">1 / 6</span>
+      <button type="button" class="btn btn-primary" id="btn-next">Next →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('slide-counter');
+    const progressEl = document.getElementById('progress-fill');
+    let current = 0;
+
+    function renderSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      counterEl.textContent = `${current + 1} / ${slides.length}`;
+      progressEl.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.addEventListener('click', () => renderSlide(i));
+      dotsEl.appendChild(dot);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => renderSlide(current - 1));
+    document.getElementById('btn-next').addEventListener('click', () => renderSlide(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        renderSlide(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        renderSlide(current - 1);
+      }
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    renderSlide(0);
+  </script>
+</body>
+</html>
